@@ -1,5 +1,5 @@
 在初次使用 gdb 时，可能会遇到这样的错误：
-```
+```bash
 (gdb) run
 Starting program: /usr/local/bin/fabnacci
 Unable to find Mach task port for process-id 23330: (os/kern) failure (0x5).
