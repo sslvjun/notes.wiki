@@ -9,7 +9,6 @@ Unable to find Mach task port for process-id 23330: (os/kern) failure (0x5).
 这是因为 Darwin 内核在你没有特殊权限的情况下，不允许调试其它进程。调试某个进程，意味着你对这个进程有完全的控制权限，所以为了防止被恶意利用，它是默认禁止的。允许 gdb 控制其它进程最好的方法就是用系统信任的证书对它进行签名。
 
 ## 创建证书
------------------
 
 - 1.打开 Keychain Access 应用程序（/Applications/Utilities/Keychain Access.app）
 - 2.执行菜单 钥匙串访问 -> 证书助理 -> 创建证书
@@ -25,7 +24,6 @@ Unable to find Mach task port for process-id 23330: (os/kern) failure (0x5).
 - 7.关闭证书信息窗口，系统会再次要求输入系统登录密码。
 
 ## 对gdb签名
----------------
 
 如果是之前的系统，直接执行：
 ```bash
