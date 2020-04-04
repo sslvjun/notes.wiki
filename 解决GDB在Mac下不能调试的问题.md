@@ -28,13 +28,13 @@ Unable to find Mach task port for process-id 23330: (os/kern) failure (0x5).
 ---------------
 
 如果是之前的系统，直接执行：
-```
+```bash
 codesign -fs gdb-cert $(which gdb)
 ```
 
 如果是 Mojave (10.14) 之后的系统，
 先创建一个文件 gdb-entitlement.xml，内容为:
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -46,6 +46,6 @@ codesign -fs gdb-cert $(which gdb)
 </pre>
 ```
 再执行:
-```
+```bash
 codesign --entitlements gdb-entitlement.xml -fs gdb-cert $(which gdb)
 ```
